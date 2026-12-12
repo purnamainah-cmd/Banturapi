@@ -78,7 +78,7 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 .service h3{margin:16px 0 6px;color:var(--navy);font-size:18px}
 .service p{font-size:13.5px;color:var(--muted);margin:0 0 16px;flex:1}
 .price{font-weight:850;color:var(--green);font-size:15px}
-.service button{margin-top:14px;width:100%}
+.service button,.service a.btn{margin-top:14px;width:100%}
 
 /* Steps */
 .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -89,12 +89,10 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 
 /* Portfolio */
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sample{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
-.sample-art{height:155px;padding:20px;background:linear-gradient(135deg,#e8f6ef,#eaf0f5);display:flex;align-items:center;justify-content:center}
-.paper{background:#fff;border-radius:8px;width:72%;height:115px;box-shadow:0 6px 18px #172b3a16;padding:12px}
-.paper-line{height:6px;background:#dce7e9;border-radius:5px;margin:7px 0;width:85%}
-.paper-line.short{width:48%}
-.paper-title{font-size:10px;font-weight:900;color:var(--navy)}
+.sample{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;transition:.2s}
+.sample:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.sample-art{height:190px;background:#f3f7f9;overflow:hidden;border-bottom:1px solid var(--line)}
+.sample-art img{width:100%;height:100%;object-fit:cover;display:block}
 .sample-info{padding:16px}
 .sample-info b{color:var(--navy)}
 .sample-info p{font-size:12.5px;color:var(--muted);margin:4px 0 0}
@@ -117,8 +115,6 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 .footer a{display:block;margin:7px 0}
 .footer a:hover{color:white}
 .copyright{border-top:1px solid #2a3b46;margin-top:30px;padding-top:18px;color:#91a2ac;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.admin-link{background:none;border:1px solid #2a3b46;color:#91a2ac;padding:5px 10px;border-radius:8px;font-size:11px;cursor:pointer}
-.admin-link:hover{color:#fff;border-color:#536b7a}
 
 /* Modal & Form */
 .modal{display:none;position:fixed;inset:0;background:rgba(11,26,34,.68);backdrop-filter:blur(3px);z-index:30;padding:20px;overflow:auto}
@@ -139,16 +135,6 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 .hint{font-size:12px;color:var(--muted)}
 .notice{background:#f0f8f4;color:#287457;padding:11px 13px;border-radius:10px;font-size:12px;margin-top:14px}
 .success{display:none;background:#eaf7f0;border:1px solid #bde5d1;padding:14px;border-radius:12px;margin-top:14px;color:#176b4e;font-size:13.5px}
-
-/* Admin Demo Panel */
-.admin-panel{display:none;margin-top:22px;padding:18px;border:1.5px dashed #b9c9cf;border-radius:14px;background:#fafcfd}
-.admin-panel.show{display:block}
-.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.badge-demo{background:#fff3cd;color:#856404;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
-.order-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
-.order-row:last-child{border-bottom:0}
-.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.empty{font-size:13px;color:var(--muted);padding:8px 0}
 
 @media(max-width:800px){
   .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);box-shadow:0 10px 25px rgba(0,0,0,.06)}
@@ -179,7 +165,7 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 <div class="topbar">
   <div class="wrap">
     <span>✨ Solusi praktis untuk kebutuhan digital sehari-hari</span>
-    <span>Respon pemesanan: Senin–Sabtu</span>
+    <span>Respon pemesanan: 24 Jam</span>
   </div>
 </div>
 
@@ -241,15 +227,15 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
       <div class="section-head">
         <span class="kicker">LAYANAN KAMI</span>
         <h2>Apa yang bisa kami bantu?</h2>
-        <p>Pilih layanan yang sesuai kebutuhan. Semua layanan dibanderol Rp50.000 dan akan dikonfirmasi sebelum pengerjaan.</p>
+        <p>Pilih layanan yang sesuai kebutuhan. Detail pengerjaan dan harga final akan dikonfirmasi admin sebelum diproses.</p>
       </div>
       <div class="service-grid">
         <article class="service"><div class="service-icon">📊</div><h3>Excel & Pengolahan Data</h3><p>Input, rekap, tabel, grafik, dan rumus Excel sederhana.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Excel & Pengolahan Data')">Pesan layanan</button></article>
         <article class="service"><div class="service-icon">📽️</div><h3>PowerPoint</h3><p>Desain slide, merapikan presentasi, dan menyusun materi yang diberikan.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('PowerPoint')">Pesan layanan</button></article>
         <article class="service"><div class="service-icon">📄</div><h3>CV & Dokumen</h3><p>CV, surat lamaran, pengetikan, dan perapian format Word.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('CV & Dokumen')">Pesan layanan</button></article>
         <article class="service"><div class="service-icon">🎨</div><h3>Desain Canva</h3><p>Poster, sertifikat, undangan digital, dan konten media sosial.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Desain Canva')">Pesan layanan</button></article>
-        <article class="service"><div class="service-icon">🗂️</div><h3>Administrasi Digital</h3><p>Konversi PDF, pengetikan, merapikan tabel, dan format laporan.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Administrasi Digital')">Pesan layanan</button></article>
-        <article class="service" style="background:#f5faf7"><div class="service-icon">💬</div><h3>Butuh bantuan lain?</h3><p>Ceritakan kebutuhanmu. Kami akan cek apakah bisa membantu.</p><div class="price">Rp50.000</div><button class="btn btn-dark" onclick="openOrder('Konsultasi kebutuhan lain')">Tanya admin</button></article>
+        <article class="service"><div class="service-icon">🗂️</div><h3>Administrasi Digital</h3><p>Konversi PDF, pengetikan, merapikan tabel, dan format laporan.</p><div class="price">Rp100.000</div><button class="btn btn-outline" onclick="openOrder('Administrasi Digital')">Pesan layanan</button></article>
+        <article class="service" style="background:#f5faf7"><div class="service-icon">💬</div><h3>Butuh bantuan lain?</h3><p>Ceritakan kebutuhanmu. Kami akan cek apakah bisa membantu.</p><a class="btn btn-dark" href="https://wa.me/628953261167707?text=Halo%20BantuRapi%2C%20saya%20ingin%20bertanya%20mengenai%20kebutuhan%20layanan%20lain." target="_blank" rel="noopener">Tanya admin</a></article>
       </div>
     </div>
   </section>
@@ -275,12 +261,36 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
       <div class="section-head">
         <span class="kicker">CONTOH PEKERJAAN</span>
         <h2>Hasil yang rapi dimulai dari detail</h2>
-        <p>Berikut contoh tampilan portofolio ilustratif. Ganti dengan hasil pekerjaan asli setelah tersedia.</p>
+        <p>Berikut contoh tampilan portofolio</p>
       </div>
       <div class="portfolio-grid">
-        <div class="sample"><div class="sample-art"><div class="paper"><div class="paper-title">LAPORAN DATA BULANAN</div><div class="paper-line"></div><div class="paper-line short"></div><div style="display:flex;gap:5px;margin-top:13px"><div style="height:35px;background:#bfe6d5;flex:1;border-radius:3px"></div><div style="height:35px;background:#dce8ef;flex:1;border-radius:3px"></div><div style="height:35px;background:#e7edc9;flex:1;border-radius:3px"></div></div></div></div><div class="sample-info"><b>Rekap Excel</b><p>Pengolahan data dan visualisasi sederhana.</p></div></div>
-        <div class="sample"><div class="sample-art" style="background:linear-gradient(135deg,#f4edf9,#eaf1f8)"><div class="paper"><div class="paper-title">IDE BESAR, PRESENTASI JELAS</div><div class="paper-line"></div><div class="paper-line short"></div><div style="height:42px;background:#d9c9ed;border-radius:5px;margin-top:12px"></div></div></div><div class="sample-info"><b>Slide presentasi</b><p>Desain slide yang konsisten dan mudah dibaca.</p></div></div>
-        <div class="sample"><div class="sample-art" style="background:linear-gradient(135deg,#fff3e8,#f4e9e8)"><div class="paper" style="width:58%"><div style="display:flex;gap:9px;align-items:center"><div style="width:31px;height:31px;border-radius:50%;background:#e5d1bf"></div><div style="flex:1"><div class="paper-line" style="margin:2px 0"></div><div class="paper-line short" style="margin:4px 0"></div></div></div><div class="paper-title" style="margin-top:12px">CURRICULUM VITAE</div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-line"></div></div></div><div class="sample-info"><b>CV profesional</b><p>Format ringkas dan tertata.</p></div></div>
+        <div class="sample">
+          <div class="sample-art">
+            <img src="portofolio-excel.jpg" alt="Contoh Rekap Excel">
+          </div>
+          <div class="sample-info">
+            <b>Rekap Excel</b>
+            <p>Pengolahan data dan visualisasi sederhana.</p>
+          </div>
+        </div>
+        <div class="sample">
+          <div class="sample-art">
+            <img src="portofolio-ppt.jpg" alt="Contoh Slide Presentasi">
+          </div>
+          <div class="sample-info">
+            <b>Slide presentasi</b>
+            <p>Desain slide yang konsisten dan mudah dibaca.</p>
+          </div>
+        </div>
+        <div class="sample">
+          <div class="sample-art">
+            <img src="portofolio-cv.jpg" alt="Contoh CV Profesional">
+          </div>
+          <div class="sample-info">
+            <b>CV profesional</b>
+            <p>Format ringkas dan tertata.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -304,7 +314,7 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         <h2>Pertanyaan yang sering diajukan</h2>
       </div>
       <div class="faq">
-        <details><summary>Bagaimana cara mengetahui harga final?</summary><p>Semua layanan memiliki tarif Rp50.000. Admin akan memeriksa detail, jumlah halaman/slide, tingkat kesulitan, dan deadline sebelum memulai pengerjaan.</p></details>
+        <details><summary>Bagaimana cara mengetahui harga final?</summary><p>Tarif layanan mulai dari Rp50.000 (dan Rp100.000 untuk Administrasi Digital). Admin akan memeriksa detail, jumlah halaman/slide, tingkat kesulitan, dan deadline sebelum memulai pengerjaan.</p></details>
         <details><summary>Kapan saya harus membayar?</summary><p>Pengerjaan dimulai setelah ruang lingkup, harga, waktu pengerjaan, dan pembayaran disepakati dengan admin.</p></details>
         <details><summary>Apakah bisa meminta revisi?</summary><p>Revisi ringan dapat diberikan sesuai kesepakatan awal. Perubahan besar di luar brief dapat dikenakan biaya tambahan.</p></details>
         <details><summary>Bagaimana file hasil dikirim?</summary><p>File hasil dapat dikirim melalui WhatsApp atau tautan Google Drive sesuai kesepakatan.</p></details>
@@ -331,12 +341,10 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         <h4>Hubungi</h4>
         <a href="#" onclick="openOrder();return false">Form pemesanan</a>
         <a href="https://wa.me/628953261167707" target="_blank" rel="noopener">WhatsApp: 0895-3261-1677-07</a>
-        <p>WhatsApp: 08953261167707</p>
       </div>
     </div>
     <div class="copyright">
       <span>© <span id="year"></span> BantuRapi. Semua hak dilindungi.</span>
-      <button class="admin-link" onclick="openAdminPanel()">Panel Admin (Demo)</button>
     </div>
   </div>
 </footer>
@@ -389,25 +397,10 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         </div>
       </div>
 
-      <div class="notice">🔒 Jangan lampirkan password atau informasi pribadi sensitif. Tarif layanan Rp50.000 dan pembayaran dikonfirmasi oleh admin.</div>
+      <div class="notice">🔒 Jangan lampirkan password atau informasi pribadi sensitif. Biaya dan pembayaran akan dikonfirmasi oleh admin.</div>
       <button class="btn btn-primary" id="submitBtn" type="submit" style="width:100%;margin-top:16px">Kirim permintaan pesanan ↗</button>
       <div class="success" id="successMsg"></div>
     </form>
-
-    <!-- Panel Admin Demo (Aktif) -->
-    <div class="admin-panel" id="adminPanel">
-      <div class="admin-head">
-        <b>Catatan pesanan di perangkat ini</b>
-        <span class="badge-demo">ADMIN DEMO</span>
-      </div>
-      <div id="orderList" class="empty">Belum ada pesanan.</div>
-      <div class="admin-tools">
-        <button class="btn btn-outline" type="button" onclick="exportOrders()">Unduh rekap CSV</button>
-        <button class="btn btn-outline" type="button" onclick="clearOrders()">Hapus data demo</button>
-        <button class="btn btn-outline" type="button" onclick="toggleAdmin(false)">Sembunyikan panel</button>
-      </div>
-      <p class="hint" style="margin-top:10px">Data di atas tersimpan di localStorage browser perangkat ini untuk keperluan simulasi admin.</p>
-    </div>
   </div>
 </div>
 
@@ -440,33 +433,9 @@ function closeOrder() {
   $("orderModal").classList.remove("open");
 }
 
-function toggleAdmin(show) {
-  $("adminPanel").classList.toggle("show", show);
-  if (show) renderOrders();
-}
-
-function openAdminPanel() {
-  openOrder();
-  toggleAdmin(true);
-}
-
-// Buka panel admin otomatis jika URL diakhiri #admin
-if (window.location.hash === "#admin") {
-  openAdminPanel();
-}
-
 $("orderModal").addEventListener("click", e => {
   if (e.target === $("orderModal")) closeOrder();
 });
-
-function getOrders() {
-  try { return JSON.parse(localStorage.getItem("banturapi_orders") || "[]"); }
-  catch (e) { return []; }
-}
-
-function saveOrders(arr) {
-  localStorage.setItem("banturapi_orders", JSON.stringify(arr));
-}
 
 $("orderForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -485,13 +454,6 @@ $("orderForm").addEventListener("submit", async e => {
     detail: $("detail").value.trim()
   };
 
-  // Simpan ke penyimpanan lokal (untuk panel admin demo)
-  const orders = getOrders();
-  orders.unshift(order);
-  saveOrders(orders);
-  renderOrders();
-
-  // Kirim ke Formspree
   let backendSent = false;
   if (FORM_ENDPOINT) {
     try {
@@ -510,7 +472,6 @@ $("orderForm").addEventListener("submit", async e => {
     }
   }
 
-  // Susun pesan WhatsApp
   const msg = `Halo BantuRapi, saya ingin mengajukan pesanan.%0A%0A` +
     `Nomor: ${encodeURIComponent(order.id)}%0A` +
     `Nama: ${encodeURIComponent(order.name)}%0A` +
@@ -534,41 +495,6 @@ $("orderForm").addEventListener("submit", async e => {
   submitBtn.disabled = false;
   submitBtn.textContent = originalText;
 });
-
-function renderOrders() {
-  const a = getOrders();
-  $("orderList").innerHTML = a.length
-    ? a.map(o => `<div class="order-row"><b>${escapeHtml(o.id)} · ${escapeHtml(o.name)}</b><br>${escapeHtml(o.service)} · ${escapeHtml(o.phone)} · Target: ${escapeHtml(o.deadline)}<br><span class="hint">${escapeHtml(o.detail)}</span><br><span class="hint">${escapeHtml(o.date)}</span></div>`).join("")
-    : "Belum ada pesanan.";
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function exportOrders() {
-  const a = getOrders();
-  if (!a.length) { alert("Belum ada data pesanan."); return; }
-  const keys = ["id", "date", "name", "phone", "service", "deadline", "detail"];
-  const csv = [keys.join(","), ...a.map(o => keys.map(k => `"${String(o[k] || "").replace(/"/g, '""')}"`).join(","))].join("
-");
-  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "rekap-pesanan-banturapi.csv";
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
-function clearOrders() {
-  if (confirm("Hapus semua pesanan demo di browser ini?")) {
-    saveOrders([]);
-    renderOrders();
-  }
-}
-
-renderOrders();
 </script>
 </body>
 </html>
