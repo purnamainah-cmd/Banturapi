@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BantuRapi - Jasa Digital</title>
+<meta name="description" content="BantuRapi membantu kebutuhan dokumen, Excel, presentasi, CV, desain, dan administrasi digital.">
+<style>
+:root{
+  --navy:#172b3a;--navy2:#203d50;--green:#22a477;--green-dark:#198b65;
+  --mint:#e9f7f1;--ink:#17232d;--muted:#687783;--line:#e7edf0;
+  --bg:#f7f9fa;--white:#fff;--shadow:0 14px 40px rgba(23,43,58,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+
+/* Topbar & Navbar */
+.topbar{background:var(--navy);color:#dce8ed;font-size:13px;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px}
+.nav{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;color:var(--navy);letter-spacing:-.7px}
+.brandmark{width:38px;height:38px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900}
+.navlinks{display:flex;gap:25px;color:#52616b;font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--navy)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:750;font-size:14px;cursor:pointer;transition:.2s}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--green-dark);transform:translateY(-1px)}
+.btn-dark{background:var(--navy);color:white}
+.btn-dark:hover:not(:disabled){background:var(--navy2)}
+.btn-outline{border:1px solid #d5dfe4;background:#fff;color:var(--navy)}
+.btn-outline:hover:not(:disabled){border-color:var(--navy);background:#f9fbfc}
+
+/* Hero */
+.hero{background:linear-gradient(120deg,#f1faf6 0%,#f8fbfc 58%,#eef4f7 100%);padding:76px 0 68px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e0f4eb;color:#177b5b;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-2.2px;color:var(--navy);margin:20px 0}
+.hero h1 span{color:var(--green)}
+.lead{font-size:17px;color:#5c6c76;max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;color:#62727c;font-size:13px}
+.preview{background:#fff;border:1px solid #e4ecef;border-radius:22px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg);transition:.3s}
+.preview:hover{transform:rotate(0deg)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dots{display:flex;gap:5px}
+.dots i{width:7px;height:7px;background:#d6e1e5;border-radius:50%}
+.mini-label{font-size:12px;color:var(--muted);font-weight:700}
+.preview h3{margin:2px 0 16px;font-size:19px;color:var(--navy)}
+.mini-services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-card{background:#f7fafb;border:1px solid #edf1f3;border-radius:13px;padding:14px;cursor:pointer;transition:.2s}
+.mini-card:hover{border-color:#bfe6d5;background:#f2faf6}
+.mini-icon{font-size:22px}
+.mini-card b{display:block;font-size:13px;margin-top:7px}
+.mini-card small{color:var(--muted);font-size:11px}
+
+/* Sections */
+.section{padding:76px 0}
+.section-soft{background:var(--bg)}
+.section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+.kicker{font-size:12px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:var(--navy);margin:10px 0}
+.section-head p{color:var(--muted);margin:10px 0}
+
+/* Services */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{border:1px solid var(--line);border-radius:17px;padding:24px;background:white;transition:.2s;display:flex;flex-direction:column}
+.service:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:#cce9dc}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--mint);font-size:24px}
+.service h3{margin:16px 0 6px;color:var(--navy);font-size:18px}
+.service p{font-size:13.5px;color:var(--muted);margin:0 0 16px;flex:1}
+.price{font-weight:850;color:var(--green);font-size:15px}
+.service button{margin-top:14px;width:100%}
+
+/* Steps */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{padding:22px;border:1px solid var(--line);border-radius:16px;background:white}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.step h3{font-size:16px;color:var(--navy);margin:14px 0 6px}
+.step p{font-size:13px;color:var(--muted);margin:0}
+
+/* Portfolio */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sample{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
+.sample-art{height:155px;padding:20px;background:linear-gradient(135deg,#e8f6ef,#eaf0f5);display:flex;align-items:center;justify-content:center}
+.paper{background:#fff;border-radius:8px;width:72%;height:115px;box-shadow:0 6px 18px #172b3a16;padding:12px}
+.paper-line{height:6px;background:#dce7e9;border-radius:5px;margin:7px 0;width:85%}
+.paper-line.short{width:48%}
+.paper-title{font-size:10px;font-weight:900;color:var(--navy)}
+.sample-info{padding:16px}
+.sample-info b{color:var(--navy)}
+.sample-info p{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+
+/* CTA & FAQ */
+.cta{background:var(--navy);color:white;border-radius:22px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta h2{color:white;margin:0 0 8px}
+.cta p{color:#c7d5dc;margin:0}
+.cta .btn{white-space:nowrap;background:var(--green);color:white}
+.faq{max-width:760px;margin:auto}
+.faq details{border-bottom:1px solid var(--line);padding:17px 0}
+.faq summary{cursor:pointer;font-weight:750;color:var(--navy)}
+.faq details p{color:var(--muted);font-size:14px;margin:10px 0 0}
+
+/* Footer */
+.footer{background:#10212d;color:#d7e1e6;padding:46px 0 26px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.footer p,.footer a{font-size:13px;color:#aebdc5}
+.footer h4{color:white;margin:0 0 10px}
+.footer a{display:block;margin:7px 0}
+.footer a:hover{color:white}
+.copyright{border-top:1px solid #2a3b46;margin-top:30px;padding-top:18px;color:#91a2ac;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.admin-link{background:none;border:1px solid #2a3b46;color:#91a2ac;padding:5px 10px;border-radius:8px;font-size:11px;cursor:pointer}
+.admin-link:hover{color:#fff;border-color:#536b7a}
+
+/* Modal & Form */
+.modal{display:none;position:fixed;inset:0;background:rgba(11,26,34,.68);backdrop-filter:blur(3px);z-index:30;padding:20px;overflow:auto}
+.modal.open{display:grid;place-items:center}
+.modal-box{background:white;border-radius:20px;width:min(620px,100%);padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.22);animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.modal-top h2{font-size:24px;margin:2px 0 4px}
+.close{border:0;background:#f0f4f5;border-radius:10px;width:36px;height:36px;font-size:20px;cursor:pointer;color:var(--navy)}
+.close:hover{background:#e2eaed}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:750;color:#354650}
+.field input,.field select,.field textarea{border:1px solid #dce5e8;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;width:100%;background:#fff;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(34,164,119,.12)}
+.field textarea{min-height:85px;resize:vertical}
+.hint{font-size:12px;color:var(--muted)}
+.notice{background:#f0f8f4;color:#287457;padding:11px 13px;border-radius:10px;font-size:12px;margin-top:14px}
+.success{display:none;background:#eaf7f0;border:1px solid #bde5d1;padding:14px;border-radius:12px;margin-top:14px;color:#176b4e;font-size:13.5px}
+
+/* Admin Demo Panel */
+.admin-panel{display:none;margin-top:22px;padding:18px;border:1.5px dashed #b9c9cf;border-radius:14px;background:#fafcfd}
+.admin-panel.show{display:block}
+.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge-demo{background:#fff3cd;color:#856404;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.order-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.order-row:last-child{border-bottom:0}
+.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{font-size:13px;color:var(--muted);padding:8px 0}
+
+@media(max-width:800px){
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);box-shadow:0 10px 25px rgba(0,0,0,.06)}
+  .navlinks.open{display:flex}
+  .menu-toggle{display:grid;place-items:center}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero{padding:55px 0}
+  .service-grid,.how-grid,.portfolio-grid,.footer-grid{grid-template-columns:repeat(2,1fr)}
+  .cta{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:520px){
+  .wrap{width:min(100% - 28px,1120px)}
+  .topbar .wrap{font-size:11px}
+  .nav{height:66px}
+  .navlinks{top:66px}
+  .hero h1{font-size:38px}
+  .lead{font-size:15px}
+  .service-grid,.how-grid,.portfolio-grid,.footer-grid,.form-grid{grid-template-columns:1fr}
+  .section{padding:55px 0}
+  .preview{padding:16px;transform:none}
+  .field.full{grid-column:auto}
+  .cta{padding:26px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>✨ Solusi praktis untuk kebutuhan digital sehari-hari</span>
+    <span>Respon pemesanan: Senin–Sabtu</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#beranda"><span class="brandmark">BR</span>BantuRapi</a>
+    <div class="navlinks" id="navLinks">
+      <a href="#layanan" onclick="toggleMenu(false)">Layanan</a>
+      <a href="#cara" onclick="toggleMenu(false)">Cara Pesan</a>
+      <a href="#portofolio" onclick="toggleMenu(false)">Portofolio</a>
+      <a href="#tentang" onclick="toggleMenu(false)">Tentang</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-primary" onclick="openOrder()">Pesan Sekarang ↗</button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">✦ PARTNER JASA DIGITAL ANDA</span>
+        <h1>Urusan digital?<br><span>Biar kami rapikan.</span></h1>
+        <p class="lead">Dari dokumen, Excel, presentasi, sampai desain kreatif. BantuRapi membantu pekerjaan digital jadi lebih praktis, rapi, dan mudah.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#layanan">Jelajahi Layanan →</a>
+          <button class="btn btn-outline" onclick="openOrder()">Konsultasi Pesanan</button>
+        </div>
+        <div class="trust">
+          <span>✓ Harga transparan</span>
+          <span>✓ Proses mudah</span>
+          <span>✓ Revisi sesuai ketentuan</span>
+        </div>
+      </div>
+
+      <div class="preview">
+        <div class="preview-head">
+          <div class="brand" style="font-size:15px">
+            <span class="brandmark" style="width:29px;height:29px;border-radius:9px;font-size:12px">BR</span>BantuRapi
+          </div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div>
+        <span class="mini-label">PILIH KEBUTUHANMU</span>
+        <h3>Layanan praktis, hasil lebih rapi.</h3>
+        <div class="mini-services">
+          <div class="mini-card" onclick="openOrder('Excel & Pengolahan Data')"><span class="mini-icon">📊</span><b>Excel & Data</b><small>Rp50 ribu</small></div>
+          <div class="mini-card" onclick="openOrder('PowerPoint')"><span class="mini-icon">📽️</span><b>Presentasi</b><small>Rp50 ribu</small></div>
+          <div class="mini-card" onclick="openOrder('CV & Dokumen')"><span class="mini-icon">📄</span><b>CV & Dokumen</b><small>Rp50 ribu</small></div>
+          <div class="mini-card" onclick="openOrder('Desain Canva')"><span class="mini-icon">🎨</span><b>Desain Canva</b><small>Rp50 ribu</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="layanan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">LAYANAN KAMI</span>
+        <h2>Apa yang bisa kami bantu?</h2>
+        <p>Pilih layanan yang sesuai kebutuhan. Semua layanan dibanderol Rp50.000 dan akan dikonfirmasi sebelum pengerjaan.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service"><div class="service-icon">📊</div><h3>Excel & Pengolahan Data</h3><p>Input, rekap, tabel, grafik, dan rumus Excel sederhana.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Excel & Pengolahan Data')">Pesan layanan</button></article>
+        <article class="service"><div class="service-icon">📽️</div><h3>PowerPoint</h3><p>Desain slide, merapikan presentasi, dan menyusun materi yang diberikan.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('PowerPoint')">Pesan layanan</button></article>
+        <article class="service"><div class="service-icon">📄</div><h3>CV & Dokumen</h3><p>CV, surat lamaran, pengetikan, dan perapian format Word.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('CV & Dokumen')">Pesan layanan</button></article>
+        <article class="service"><div class="service-icon">🎨</div><h3>Desain Canva</h3><p>Poster, sertifikat, undangan digital, dan konten media sosial.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Desain Canva')">Pesan layanan</button></article>
+        <article class="service"><div class="service-icon">🗂️</div><h3>Administrasi Digital</h3><p>Konversi PDF, pengetikan, merapikan tabel, dan format laporan.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Administrasi Digital')">Pesan layanan</button></article>
+        <article class="service" style="background:#f5faf7"><div class="service-icon">💬</div><h3>Butuh bantuan lain?</h3><p>Ceritakan kebutuhanmu. Kami akan cek apakah bisa membantu.</p><div class="price">Rp50.000</div><button class="btn btn-dark" onclick="openOrder('Konsultasi kebutuhan lain')">Tanya admin</button></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="cara">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">MUDAH DAN PRAKTIS</span>
+        <h2>4 langkah untuk mulai pesan</h2>
+        <p>Alur sederhana supaya kamu tahu apa yang terjadi sejak mengirim permintaan sampai hasil diterima.</p>
+      </div>
+      <div class="how-grid">
+        <div class="step"><span class="step-num">1</span><h3>Pilih layanan</h3><p>Tentukan jasa yang sesuai kebutuhanmu.</p></div>
+        <div class="step"><span class="step-num">2</span><h3>Kirim detail</h3><p>Isi formulir, jelaskan kebutuhan, dan lampirkan file melalui WhatsApp/email setelah admin menghubungi.</p></div>
+        <div class="step"><span class="step-num">3</span><h3>Konfirmasi & bayar</h3><p>Admin mengirim harga final, estimasi waktu, dan instruksi pembayaran.</p></div>
+        <div class="step"><span class="step-num">4</span><h3>Terima hasil</h3><p>Hasil dikirim secara digital sesuai kesepakatan pesanan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portofolio">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">CONTOH PEKERJAAN</span>
+        <h2>Hasil yang rapi dimulai dari detail</h2>
+        <p>Berikut contoh tampilan portofolio ilustratif. Ganti dengan hasil pekerjaan asli setelah tersedia.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="sample"><div class="sample-art"><div class="paper"><div class="paper-title">LAPORAN DATA BULANAN</div><div class="paper-line"></div><div class="paper-line short"></div><div style="display:flex;gap:5px;margin-top:13px"><div style="height:35px;background:#bfe6d5;flex:1;border-radius:3px"></div><div style="height:35px;background:#dce8ef;flex:1;border-radius:3px"></div><div style="height:35px;background:#e7edc9;flex:1;border-radius:3px"></div></div></div></div><div class="sample-info"><b>Rekap Excel</b><p>Pengolahan data dan visualisasi sederhana.</p></div></div>
+        <div class="sample"><div class="sample-art" style="background:linear-gradient(135deg,#f4edf9,#eaf1f8)"><div class="paper"><div class="paper-title">IDE BESAR, PRESENTASI JELAS</div><div class="paper-line"></div><div class="paper-line short"></div><div style="height:42px;background:#d9c9ed;border-radius:5px;margin-top:12px"></div></div></div><div class="sample-info"><b>Slide presentasi</b><p>Desain slide yang konsisten dan mudah dibaca.</p></div></div>
+        <div class="sample"><div class="sample-art" style="background:linear-gradient(135deg,#fff3e8,#f4e9e8)"><div class="paper" style="width:58%"><div style="display:flex;gap:9px;align-items:center"><div style="width:31px;height:31px;border-radius:50%;background:#e5d1bf"></div><div style="flex:1"><div class="paper-line" style="margin:2px 0"></div><div class="paper-line short" style="margin:4px 0"></div></div></div><div class="paper-title" style="margin-top:12px">CURRICULUM VITAE</div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-line"></div></div></div><div class="sample-info"><b>CV profesional</b><p>Format ringkas dan tertata.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="tentang">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Siap bikin pekerjaan lebih rapi?</h2>
+          <p>Ceritakan kebutuhanmu. Kami bantu cek layanan dan estimasi biayanya.</p>
+        </div>
+        <button class="btn" onclick="openOrder()">Mulai pesan sekarang ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>Pertanyaan yang sering diajukan</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Bagaimana cara mengetahui harga final?</summary><p>Semua layanan memiliki tarif Rp50.000. Admin akan memeriksa detail, jumlah halaman/slide, tingkat kesulitan, dan deadline sebelum memulai pengerjaan.</p></details>
+        <details><summary>Kapan saya harus membayar?</summary><p>Pengerjaan dimulai setelah ruang lingkup, harga, waktu pengerjaan, dan pembayaran disepakati dengan admin.</p></details>
+        <details><summary>Apakah bisa meminta revisi?</summary><p>Revisi ringan dapat diberikan sesuai kesepakatan awal. Perubahan besar di luar brief dapat dikenakan biaya tambahan.</p></details>
+        <details><summary>Bagaimana file hasil dikirim?</summary><p>File hasil dapat dikirim melalui WhatsApp atau tautan Google Drive sesuai kesepakatan.</p></details>
+        <details><summary>Apakah data dan dokumen saya aman?</summary><p>Dokumen pelanggan hanya digunakan untuk memproses pesanan. Hindari mengirim kata sandi atau data sensitif yang tidak diperlukan.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#beranda" style="color:white"><span class="brandmark" style="background:#fff;color:var(--navy)">BR</span>BantuRapi</a>
+        <p>Urusan digital, jadi lebih mudah. Layanan praktis untuk dokumen, data, presentasi, dan desain.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <a href="#layanan">Layanan</a>
+        <a href="#cara">Cara pemesanan</a>
+        <a href="#portofolio">Portofolio</a>
+      </div>
+      <div>
+        <h4>Hubungi</h4>
+        <a href="#" onclick="openOrder();return false">Form pemesanan</a>
+        <a href="https://wa.me/628953261167707" target="_blank" rel="noopener">WhatsApp: 0895-3261-1677-07</a>
+        <p>WhatsApp: 08953261167707</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year"></span> BantuRapi. Semua hak dilindungi.</span>
+      <button class="admin-link" onclick="openAdminPanel()">Panel Admin (Demo)</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <span class="kicker">FORM PEMESANAN</span>
+        <h2 id="modalTitle">Ceritakan kebutuhanmu</h2>
+        <p class="hint">Admin akan menghubungi untuk konfirmasi harga dan waktu pengerjaan.</p>
+      </div>
+      <button class="close" onclick="closeOrder()" aria-label="Tutup">×</button>
+    </div>
+
+    <form id="orderForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Nama lengkap *</label>
+          <input id="name" name="name" required placeholder="Nama kamu">
+        </div>
+        <div class="field">
+          <label for="phone">Nomor WhatsApp *</label>
+          <input id="phone" name="phone" required inputmode="tel" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="field">
+          <label for="service">Pilih layanan *</label>
+          <select id="service" name="service" required>
+            <option value="">Pilih layanan</option>
+            <option>Excel & Pengolahan Data</option>
+            <option>PowerPoint</option>
+            <option>CV & Dokumen</option>
+            <option>Desain Canva</option>
+            <option>Administrasi Digital</option>
+            <option>Konsultasi kebutuhan lain</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="deadline">Target selesai</label>
+          <input id="deadline" name="deadline" type="date">
+        </div>
+        <div class="field full">
+          <label for="detail">Detail kebutuhan *</label>
+          <textarea id="detail" name="detail" required placeholder="Contoh: merapikan 10 slide presentasi, tema minimalis, selesai hari Jumat..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="file">File pendukung (opsional)</label>
+          <input id="file" name="file" type="file">
+          <span class="hint">Jika backend belum dihubungkan, lampirkan file langsung di chat WhatsApp setelah form terkirim.</span>
+        </div>
+      </div>
+
+      <div class="notice">🔒 Jangan lampirkan password atau informasi pribadi sensitif. Tarif layanan Rp50.000 dan pembayaran dikonfirmasi oleh admin.</div>
+      <button class="btn btn-primary" id="submitBtn" type="submit" style="width:100%;margin-top:16px">Kirim permintaan pesanan ↗</button>
+      <div class="success" id="successMsg"></div>
+    </form>
+
+    <!-- Panel Admin Demo (Aktif) -->
+    <div class="admin-panel" id="adminPanel">
+      <div class="admin-head">
+        <b>Catatan pesanan di perangkat ini</b>
+        <span class="badge-demo">ADMIN DEMO</span>
+      </div>
+      <div id="orderList" class="empty">Belum ada pesanan.</div>
+      <div class="admin-tools">
+        <button class="btn btn-outline" type="button" onclick="exportOrders()">Unduh rekap CSV</button>
+        <button class="btn btn-outline" type="button" onclick="clearOrders()">Hapus data demo</button>
+        <button class="btn btn-outline" type="button" onclick="toggleAdmin(false)">Sembunyikan panel</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Data di atas tersimpan di localStorage browser perangkat ini untuk keperluan simulasi admin.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// KONFIGURASI BACKEND & WHATSAPP
+// ==========================================
+// 1. Nomor WhatsApp bisnis
+const WHATSAPP_NUMBER = "628953261167707";
+
+// 2. Endpoint Formspree sudah terpasang
+const FORM_ENDPOINT = "https://formspree.io/f/mgayablr";
+
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+
+function toggleMenu(force) {
+  const nav = $("navLinks");
+  if (typeof force === "boolean") nav.classList.toggle("open", force);
+  else nav.classList.toggle("open");
+}
+
+function openOrder(service = "") {
+  $("orderModal").classList.add("open");
+  if (service) $("service").value = service;
+  $("successMsg").style.display = "none";
+}
+
+function closeOrder() {
+  $("orderModal").classList.remove("open");
+}
+
+function toggleAdmin(show) {
+  $("adminPanel").classList.toggle("show", show);
+  if (show) renderOrders();
+}
+
+function openAdminPanel() {
+  openOrder();
+  toggleAdmin(true);
+}
+
+// Buka panel admin otomatis jika URL diakhiri #admin
+if (window.location.hash === "#admin") {
+  openAdminPanel();
+}
+
+$("orderModal").addEventListener("click", e => {
+  if (e.target === $("orderModal")) closeOrder();
+});
+
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem("banturapi_orders") || "[]"); }
+  catch (e) { return []; }
+}
+
+function saveOrders(arr) {
+  localStorage.setItem("banturapi_orders", JSON.stringify(arr));
+}
+
+$("orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const submitBtn = $("submitBtn");
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim pesanan...";
+
+  const order = {
+    id: "BR-" + Date.now().toString().slice(-7),
+    date: new Date().toLocaleString("id-ID"),
+    name: $("name").value.trim(),
+    phone: $("phone").value.trim(),
+    service: $("service").value,
+    deadline: $("deadline").value || "Belum ditentukan",
+    detail: $("detail").value.trim()
+  };
+
+  // Simpan ke penyimpanan lokal (untuk panel admin demo)
+  const orders = getOrders();
+  orders.unshift(order);
+  saveOrders(orders);
+  renderOrders();
+
+  // Kirim ke Formspree
+  let backendSent = false;
+  if (FORM_ENDPOINT) {
+    try {
+      const formData = new FormData($("orderForm"));
+      formData.append("order_id", order.id);
+      formData.append("submitted_at", order.date);
+
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: formData,
+        headers: { "Accept": "application/json" }
+      });
+      backendSent = res.ok;
+    } catch (err) {
+      console.error("Gagal mengirim ke backend:", err);
+    }
+  }
+
+  // Susun pesan WhatsApp
+  const msg = `Halo BantuRapi, saya ingin mengajukan pesanan.%0A%0A` +
+    `Nomor: ${encodeURIComponent(order.id)}%0A` +
+    `Nama: ${encodeURIComponent(order.name)}%0A` +
+    `Layanan: ${encodeURIComponent(order.service)}%0A` +
+    `Target selesai: ${encodeURIComponent(order.deadline)}%0A` +
+    `Detail: ${encodeURIComponent(order.detail)}%0A%0A` +
+    `Mohon info harga dan proses selanjutnya.`;
+
+  $("successMsg").style.display = "block";
+
+  if (WHATSAPP_NUMBER) {
+    $("successMsg").innerHTML = `✅ Permintaan tercatat dengan nomor <b>${order.id}</b>. Mengarahkan ke WhatsApp untuk konfirmasi...`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+  } else if (backendSent) {
+    $("successMsg").innerHTML = `✅ Pesanan <b>${order.id}</b> berhasil terkirim ke Formspree! Admin akan segera menghubungi WhatsApp kamu.`;
+  } else {
+    $("successMsg").innerHTML = `✅ Permintaan tersimpan dengan nomor <b>${order.id}</b>. (Cek inbox/dashboard Formspree untuk melihat data masuk).`;
+  }
+
+  $("orderForm").reset();
+  submitBtn.disabled = false;
+  submitBtn.textContent = originalText;
+});
+
+function renderOrders() {
+  const a = getOrders();
+  $("orderList").innerHTML = a.length
+    ? a.map(o => `<div class="order-row"><b>${escapeHtml(o.id)} · ${escapeHtml(o.name)}</b><br>${escapeHtml(o.service)} · ${escapeHtml(o.phone)} · Target: ${escapeHtml(o.deadline)}<br><span class="hint">${escapeHtml(o.detail)}</span><br><span class="hint">${escapeHtml(o.date)}</span></div>`).join("")
+    : "Belum ada pesanan.";
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function exportOrders() {
+  const a = getOrders();
+  if (!a.length) { alert("Belum ada data pesanan."); return; }
+  const keys = ["id", "date", "name", "phone", "service", "deadline", "detail"];
+  const csv = [keys.join(","), ...a.map(o => keys.map(k => `"${String(o[k] || "").replace(/"/g, '""')}"`).join(","))].join("
+");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "rekap-pesanan-banturapi.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearOrders() {
+  if (confirm("Hapus semua pesanan demo di browser ini?")) {
+    saveOrders([]);
+    renderOrders();
+  }
+}
+
+renderOrders();
+</script>
+</body>
+</html>
