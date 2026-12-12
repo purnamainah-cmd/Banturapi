@@ -89,12 +89,10 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 
 /* Portfolio */
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sample{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
-.sample-art{height:155px;padding:20px;background:linear-gradient(135deg,#e8f6ef,#eaf0f5);display:flex;align-items:center;justify-content:center}
-.paper{background:#fff;border-radius:8px;width:72%;height:115px;box-shadow:0 6px 18px #172b3a16;padding:12px}
-.paper-line{height:6px;background:#dce7e9;border-radius:5px;margin:7px 0;width:85%}
-.paper-line.short{width:48%}
-.paper-title{font-size:10px;font-weight:900;color:var(--navy)}
+.sample{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;transition:.2s}
+.sample:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.sample-art{height:190px;background:#f3f7f9;overflow:hidden;border-bottom:1px solid var(--line)}
+.sample-art img{width:100%;height:100%;object-fit:cover;display:block}
 .sample-info{padding:16px}
 .sample-info b{color:var(--navy)}
 .sample-info p{font-size:12.5px;color:var(--muted);margin:4px 0 0}
@@ -179,7 +177,7 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
 <div class="topbar">
   <div class="wrap">
     <span>✨ Solusi praktis untuk kebutuhan digital sehari-hari</span>
-    <span>Respon pemesanan: Senin–Sabtu</span>
+    <span>Respon pemesanan: 24 Jam</span>
   </div>
 </div>
 
@@ -241,15 +239,15 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
       <div class="section-head">
         <span class="kicker">LAYANAN KAMI</span>
         <h2>Apa yang bisa kami bantu?</h2>
-        <p>Pilih layanan yang sesuai kebutuhan. Semua layanan dibanderol Rp50.000 dan akan dikonfirmasi sebelum pengerjaan.</p>
+        <p>Pilih layanan yang sesuai kebutuhan. Detail pengerjaan dan harga final akan dikonfirmasi admin sebelum diproses.</p>
       </div>
       <div class="service-grid">
         <article class="service"><div class="service-icon">📊</div><h3>Excel & Pengolahan Data</h3><p>Input, rekap, tabel, grafik, dan rumus Excel sederhana.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Excel & Pengolahan Data')">Pesan layanan</button></article>
         <article class="service"><div class="service-icon">📽️</div><h3>PowerPoint</h3><p>Desain slide, merapikan presentasi, dan menyusun materi yang diberikan.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('PowerPoint')">Pesan layanan</button></article>
         <article class="service"><div class="service-icon">📄</div><h3>CV & Dokumen</h3><p>CV, surat lamaran, pengetikan, dan perapian format Word.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('CV & Dokumen')">Pesan layanan</button></article>
         <article class="service"><div class="service-icon">🎨</div><h3>Desain Canva</h3><p>Poster, sertifikat, undangan digital, dan konten media sosial.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Desain Canva')">Pesan layanan</button></article>
-        <article class="service"><div class="service-icon">🗂️</div><h3>Administrasi Digital</h3><p>Konversi PDF, pengetikan, merapikan tabel, dan format laporan.</p><div class="price">Rp50.000</div><button class="btn btn-outline" onclick="openOrder('Administrasi Digital')">Pesan layanan</button></article>
-        <article class="service" style="background:#f5faf7"><div class="service-icon">💬</div><h3>Butuh bantuan lain?</h3><p>Ceritakan kebutuhanmu. Kami akan cek apakah bisa membantu.</p><div class="price">Rp50.000</div><button class="btn btn-dark" onclick="openOrder('Konsultasi kebutuhan lain')">Tanya admin</button></article>
+        <article class="service"><div class="service-icon">🗂️</div><h3>Administrasi Digital</h3><p>Konversi PDF, pengetikan, merapikan tabel, dan format laporan.</p><div class="price">Rp100.000</div><button class="btn btn-outline" onclick="openOrder('Administrasi Digital')">Pesan layanan</button></article>
+        <article class="service" style="background:#f5faf7"><div class="service-icon">💬</div><h3>Butuh bantuan lain?</h3><p>Ceritakan kebutuhanmu. Kami akan cek apakah bisa membantu.</p><button class="btn btn-dark" onclick="openOrder('Konsultasi kebutuhan lain')">Tanya admin</button></article>
       </div>
     </div>
   </section>
@@ -275,12 +273,36 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
       <div class="section-head">
         <span class="kicker">CONTOH PEKERJAAN</span>
         <h2>Hasil yang rapi dimulai dari detail</h2>
-        <p>Berikut contoh tampilan portofolio ilustratif. Ganti dengan hasil pekerjaan asli setelah tersedia.</p>
+        <p>Berikut contoh tampilan portofolio</p>
       </div>
       <div class="portfolio-grid">
-        <div class="sample"><div class="sample-art"><div class="paper"><div class="paper-title">LAPORAN DATA BULANAN</div><div class="paper-line"></div><div class="paper-line short"></div><div style="display:flex;gap:5px;margin-top:13px"><div style="height:35px;background:#bfe6d5;flex:1;border-radius:3px"></div><div style="height:35px;background:#dce8ef;flex:1;border-radius:3px"></div><div style="height:35px;background:#e7edc9;flex:1;border-radius:3px"></div></div></div></div><div class="sample-info"><b>Rekap Excel</b><p>Pengolahan data dan visualisasi sederhana.</p></div></div>
-        <div class="sample"><div class="sample-art" style="background:linear-gradient(135deg,#f4edf9,#eaf1f8)"><div class="paper"><div class="paper-title">IDE BESAR, PRESENTASI JELAS</div><div class="paper-line"></div><div class="paper-line short"></div><div style="height:42px;background:#d9c9ed;border-radius:5px;margin-top:12px"></div></div></div><div class="sample-info"><b>Slide presentasi</b><p>Desain slide yang konsisten dan mudah dibaca.</p></div></div>
-        <div class="sample"><div class="sample-art" style="background:linear-gradient(135deg,#fff3e8,#f4e9e8)"><div class="paper" style="width:58%"><div style="display:flex;gap:9px;align-items:center"><div style="width:31px;height:31px;border-radius:50%;background:#e5d1bf"></div><div style="flex:1"><div class="paper-line" style="margin:2px 0"></div><div class="paper-line short" style="margin:4px 0"></div></div></div><div class="paper-title" style="margin-top:12px">CURRICULUM VITAE</div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-line"></div></div></div><div class="sample-info"><b>CV profesional</b><p>Format ringkas dan tertata.</p></div></div>
+        <div class="sample">
+          <div class="sample-art">
+            <img src="portofolio-excel.jpg" alt="Contoh Rekap Excel">
+          </div>
+          <div class="sample-info">
+            <b>Rekap Excel</b>
+            <p>Pengolahan data dan visualisasi sederhana.</p>
+          </div>
+        </div>
+        <div class="sample">
+          <div class="sample-art">
+            <img src="portofolio-ppt.jpg" alt="Contoh Slide Presentasi">
+          </div>
+          <div class="sample-info">
+            <b>Slide presentasi</b>
+            <p>Desain slide yang konsisten dan mudah dibaca.</p>
+          </div>
+        </div>
+        <div class="sample">
+          <div class="sample-art">
+            <img src="portofolio-cv.jpg" alt="Contoh CV Profesional">
+          </div>
+          <div class="sample-info">
+            <b>CV profesional</b>
+            <p>Format ringkas dan tertata.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -304,7 +326,7 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         <h2>Pertanyaan yang sering diajukan</h2>
       </div>
       <div class="faq">
-        <details><summary>Bagaimana cara mengetahui harga final?</summary><p>Semua layanan memiliki tarif Rp50.000. Admin akan memeriksa detail, jumlah halaman/slide, tingkat kesulitan, dan deadline sebelum memulai pengerjaan.</p></details>
+        <details><summary>Bagaimana cara mengetahui harga final?</summary><p>Tarif layanan mulai dari Rp50.000 (dan Rp100.000 untuk Administrasi Digital). Admin akan memeriksa detail, jumlah halaman/slide, tingkat kesulitan, dan deadline sebelum memulai pengerjaan.</p></details>
         <details><summary>Kapan saya harus membayar?</summary><p>Pengerjaan dimulai setelah ruang lingkup, harga, waktu pengerjaan, dan pembayaran disepakati dengan admin.</p></details>
         <details><summary>Apakah bisa meminta revisi?</summary><p>Revisi ringan dapat diberikan sesuai kesepakatan awal. Perubahan besar di luar brief dapat dikenakan biaya tambahan.</p></details>
         <details><summary>Bagaimana file hasil dikirim?</summary><p>File hasil dapat dikirim melalui WhatsApp atau tautan Google Drive sesuai kesepakatan.</p></details>
@@ -331,7 +353,6 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         <h4>Hubungi</h4>
         <a href="#" onclick="openOrder();return false">Form pemesanan</a>
         <a href="https://wa.me/628953261167707" target="_blank" rel="noopener">WhatsApp: 0895-3261-1677-07</a>
-        <p>WhatsApp: 08953261167707</p>
       </div>
     </div>
     <div class="copyright">
@@ -389,7 +410,7 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         </div>
       </div>
 
-      <div class="notice">🔒 Jangan lampirkan password atau informasi pribadi sensitif. Tarif layanan Rp50.000 dan pembayaran dikonfirmasi oleh admin.</div>
+      <div class="notice">🔒 Jangan lampirkan password atau informasi pribadi sensitif. Biaya dan pembayaran akan dikonfirmasi oleh admin.</div>
       <button class="btn btn-primary" id="submitBtn" type="submit" style="width:100%;margin-top:16px">Kirim permintaan pesanan ↗</button>
       <div class="success" id="successMsg"></div>
     </form>
@@ -550,9 +571,8 @@ function exportOrders() {
   const a = getOrders();
   if (!a.length) { alert("Belum ada data pesanan."); return; }
   const keys = ["id", "date", "name", "phone", "service", "deadline", "detail"];
-  const csv = [keys.join(","), ...a.map(o => keys.map(k => `"${String(o[k] || "").replace(/"/g, '""')}"`).join(","))].join("
-");
-  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+  const csv = [keys.join(","), ...a.map(o => keys.map(k => `"${String(o[k] || "").replace(/"/g, '""')}"`).join(","))].join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
