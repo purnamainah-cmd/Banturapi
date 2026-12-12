@@ -228,9 +228,9 @@ h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;letter-spacing:-1.1px;color:
         <h3>Layanan praktis, hasil lebih rapi.</h3>
         <div class="mini-services">
           <div class="mini-card" onclick="openOrder('Excel & Pengolahan Data')"><span class="mini-icon">📊</span><b>Excel & Data</b><small>Mulai Rp10 ribu</small></div>
-          <div class="mini-card" onclick="openOrder('PowerPoint')"><span class="mini-icon">📽️</span><b>Presentasi</b><small>Mulai Rp15 ribu</small></div>
-          <div class="mini-card" onclick="openOrder('CV & Dokumen')"><span class="mini-icon">📄</span><b>CV & Dokumen</b><small>Mulai Rp15 ribu</small></div>
-          <div class="mini-card" onclick="openOrder('Desain Canva')"><span class="mini-icon">🎨</span><b>Desain Canva</b><small>Mulai Rp10 ribu</small></div>
+          <div class="mini-card" onclick="openOrder('PowerPoint')"><span class="mini-icon">📽️</span><b>Presentasi</b><small>Mulai Rp50 ribu</small></div>
+          <div class="mini-card" onclick="openOrder('CV & Dokumen')"><span class="mini-icon">📄</span><b>CV & Dokumen</b><small>Mulai Rp50 ribu</small></div>
+          <div class="mini-card" onclick="openOrder('Desain Canva')"><span class="mini-icon">🎨</span><b>Desain Canva</b><small>Mulai Rp100 ribu</small></div>
         </div>
       </div>
     </div>
@@ -523,7 +523,7 @@ $("orderForm").addEventListener("submit", async e => {
 
   if (backendSent && WHATSAPP_NUMBER === "GANTI_DENGAN_NOMOR_WA") {
     $("successMsg").innerHTML = `✅ Pesanan <b>${order.id}</b> berhasil terkirim ke Formspree! Admin akan segera menghubungi WhatsApp kamu.`;
-  } else if (WHATSAPP_NUMBER !== "GANTI_DENGAN_NOMOR_WA") {
+  } else if (WHATSAPP_NUMBER !== "0895326116707")
     $("successMsg").innerHTML = `✅ Permintaan tercatat dengan nomor <b>${order.id}</b>. Mengarahkan ke WhatsApp untuk konfirmasi...`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
   } else {
