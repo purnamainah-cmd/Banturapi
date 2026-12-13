@@ -165,6 +165,31 @@ form{padding:18px;border-radius:12px}input,select,textarea{padding:13px 12px}
 @media(prefers-reduced-motion:reduce){.bg *{animation:none!important}}
 .map{margin-top:14px;border:1px solid var(--ln);border-radius:6px;overflow:hidden;background:var(--bg);aspect-ratio:4/3}
 .map iframe{display:block;width:100%;height:100%;border:0}
+/* ===== Galeri bergeser otomatis ===== */
+.gal.marq{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mrow{overflow:hidden;padding:6px 0}
+.mrow+.mrow{margin-top:12px}
+.mt{display:flex;width:max-content;will-change:transform}
+.mrow.rev .mt{animation-direction:reverse}
+.mrow:hover .mt,.mrow:focus-within .mt,.mrow:active .mt{animation-play-state:paused}
+.mt .gi{flex:none;width:240px;margin-right:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.mt .gi{width:170px;margin-right:10px}}
+@media(prefers-reduced-motion:reduce){.gal.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mt{animation:none}.mt .clone{display:none}}
+/* kartu pertama tidak lagi "besar": semua kartu seragam di galeri bergeser */
+.gal.marq .mt .gi:first-child{display:block;grid-template-columns:none}
+.gal.marq .mt .gi:first-child img{height:180px}
+.gal.marq .mt .gi:first-child p{padding:12px 14px 16px;font-size:14px}
+.gal.marq .mt .gi:first-child b{font-size:16px;font-family:inherit;margin-bottom:2px}
+@media(max-width:860px){.gal.marq .mt .gi:first-child img{height:120px}.gal.marq .mt .gi:first-child p{padding:8px 10px 12px;font-size:12px}.gal.marq .mt .gi:first-child b{font-size:14px}}
+.gwrap{position:relative}
+.gnav{position:absolute;top:50%;z-index:5;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,39,66,.22);padding:0}
+.gnav:hover{background:var(--ye);border-color:var(--ye)}
+.gnav:active{transform:translateY(-50%) scale(.94)}
+.gnav.prev{left:8px}.gnav.next{right:8px}
+.gnav svg{width:22px;height:22px}
+@media(max-width:860px){.gnav{width:40px;height:40px}.gnav.prev{left:4px}.gnav.next{right:4px}}
+@media(prefers-reduced-motion:reduce){.gnav{display:none}}
 </style>
 </head>
 <body>
@@ -349,6 +374,58 @@ b.disabled=false;b.textContent=t});
 <div class="online-pill" id="onlinePill" title="Jumlah pengunjung yang sedang membuka web ini" role="status" aria-live="polite"><b id="onlineCount">–</b><span>online</span><i></i></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ===== GALERI BERGESER OTOMATIS + TOMBOL PANAH (2 baris, arah berlawanan) =====
+(function(){
+  const g=document.getElementById("gal");if(!g)return;
+  const items=[...g.children];if(items.length<2)return;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const half=Math.ceil(items.length/2),rows=[items.slice(0,half),items.slice(half)];
+  g.textContent="";g.classList.add("marq");
+  const clone=el=>{const c=el.cloneNode(true);c.classList.add("clone");c.setAttribute("aria-hidden","true");c.querySelectorAll("button").forEach(b=>b.tabIndex=-1);return c};
+  const st=rows.map((list,i)=>{
+    const row=document.createElement("div");row.className="mrow"+(i%2?" rev":"");
+    const t=document.createElement("div");t.className="mt";
+    const r=Math.max(1,Math.ceil(2000/(list.length*252)));
+    list.forEach(el=>t.appendChild(el));
+    for(let k=1;k<r;k++)list.forEach(el=>t.appendChild(clone(el)));
+    for(let k=0;k<r;k++)list.forEach(el=>t.appendChild(clone(el)));
+    row.appendChild(t);g.appendChild(row);
+    return {t,row,dir:i%2?-1:1,off:0,len:1,ratio:i%2?.5:0};
+  });
+  if(reduce)return; // pengguna "kurangi gerakan": galeri bisa digeser manual (scroll)
+  // pembungkus + tombol panah
+  const wrap=document.createElement("div");wrap.className="gwrap";g.parentNode.insertBefore(wrap,g);wrap.appendChild(g);
+  const mk=(cls,label,d)=>{const b=document.createElement("button");b.type="button";b.className="gnav "+cls;b.setAttribute("aria-label",label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';wrap.appendChild(b);return b};
+  const prev=mk("prev","Geser galeri ke kiri","M15 5l-7 7 7 7"),next=mk("next","Geser galeri ke kanan","M9 5l7 7-7 7");
+  const measure=()=>st.forEach(s=>{const o=s.len>1?s.off/s.len:s.ratio;s.len=s.t.scrollWidth/2||1;s.off=o*s.len});
+  const wrapOff=(v,l)=>((v%l)+l)%l;
+  measure();
+  const speed=45;let paused=false,kick=0,last=performance.now();
+  const stepPx=()=>(innerWidth<=860?180:252)*(innerWidth<=860?1:2);
+  const nudge=d=>{kick+=d*stepPx()};
+  prev.onclick=()=>nudge(-1);next.onclick=()=>nudge(1);
+  const pause=v=>()=>{paused=v};
+  let tt;g.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")paused=true});
+  g.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")paused=false});
+  g.addEventListener("touchstart",()=>{paused=true;clearTimeout(tt)},{passive:true});
+  g.addEventListener("touchend",()=>{clearTimeout(tt);tt=setTimeout(()=>paused=false,2000)},{passive:true});
+  g.addEventListener("focusin",pause(true));g.addEventListener("focusout",pause(false));
+  addEventListener("resize",measure);
+  document.addEventListener("visibilitychange",()=>{last=performance.now()});
+  function tick(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    let manual=0;if(Math.abs(kick)>.5){manual=kick*Math.min(1,dt*7);kick-=manual}else kick=0;
+    st.forEach(s=>{
+      let d=manual;if(!paused)d+=s.dir*speed*dt;
+      s.off=wrapOff(s.off+d,s.len);
+      s.t.style.transform="translate3d("+(-s.off).toFixed(2)+"px,0,0)";
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 <script>
 // ===== ULASAN PELANGGAN =====
 // Isi dengan ulasan ASLI dari pelanggan Anda. Selama kosong, bagian "Ulasan" otomatis disembunyikan.
