@@ -230,6 +230,7 @@ form{padding:18px;border-radius:12px}input,select,textarea{padding:13px 12px}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7705498849720994" crossorigin="anonymous"></script>
 <style>.ad{margin:0;padding:18px 0;background:#fff;text-align:center}.ad small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--st);margin-bottom:6px}.ad ins{display:block;min-height:90px}</style>
 <style>.links a.bn{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);padding:11px 0 10px;border-top:0}.links a.bn svg{flex:none}.links a.bn+a.hd{border-top:1px solid var(--ln)}</style>
+<style>body.menu-open .online-pill{display:none!important}</style>
 </head>
 <body>
 <header><div class="w nav">
@@ -572,5 +573,8 @@ if(d){var v=o?'calc('+(o+16)+'px'+safe+')':'';[wab,pill].forEach(function(e){if(
 else{if(wab)wab.style.bottom='';if(pill)pill.style.bottom=o?'calc(max('+(o+16)+'px, 86px'+safe+')'+')':'';}}
 function req(){if(!ticking){ticking=true;requestAnimationFrame(fix);}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',req);fix();})();</script>
+<script>(function(){var l=document.getElementById('links');if(!l)return;
+function s(){document.body.classList.toggle('menu-open',l.classList.contains('open'));}
+new MutationObserver(s).observe(l,{attributes:true,attributeFilter:['class']});s();})();</script>
 </body>
 </html>
