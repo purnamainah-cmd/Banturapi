@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://banturapi.web.id/sitemap.xml
